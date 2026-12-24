@@ -1,6 +1,6 @@
 /* GitHub Releases Auto-Updater for NVGT Minigames Modern (Android) */
 (function (root) {
-  const CURRENT_APP_VERSION = "1.0.0";
+  const CURRENT_APP_VERSION = "1.0.1";
   const REPO_SLUG = "Lauju1909/NVGT_Minigames_Modern";
 
   function parseVersion(v) {

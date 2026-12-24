@@ -1,6 +1,6 @@
 {
   "name": "nvgt_minigames_modern_android",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "NVGT Minigames Modern - Accessible 5-game audio suite (DE/EN, Android TalkBack)",
   "main": "www/app.js",
   "scripts": {
