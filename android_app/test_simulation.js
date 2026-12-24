@@ -39,3 +39,9 @@ assert.strictEqual(mb.submit(mb.answer).status, "correct");
 assert.strictEqual(mb.update(11), "done");
 
 console.log("ALL NVGT MINIGAMES MODERN ANDROID TESTS PASSED!");
+
+// Updater check
+const upd = require('./www/updater.js');
+assert(upd.isNewer('1.0.1', '1.0.0') === true);
+assert(upd.isNewer('1.0.0', '1.0.0') === false);
+assert(upd.extractApkAsset({ assets: [{ name: 'test.apk', browser_download_url: 'https://ex/a.apk' }] }) === 'https://ex/a.apk');

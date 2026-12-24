@@ -76,6 +76,7 @@
     document.getElementById("hdr-sub").textContent = t("subtitle", lang);
     document.getElementById("btn-lang").textContent = lang === "de" ? "🇩🇪" : "🇬🇧";
     document.getElementById("btn-lang").setAttribute("aria-label", t("btnLang", lang));
+    document.getElementById("btn-update").setAttribute("aria-label", t("btnUpdate", lang));
 
     const root = document.getElementById("app-root");
     root.innerHTML = "";
@@ -255,6 +256,21 @@
     saveStats();
     render();
     say(t("langSwitched", stats.lang));
+  });
+  document.getElementById("btn-update").addEventListener("click", async () => {
+    const lang = stats.lang;
+    tone(700, 60);
+    say(t("updChecking", lang));
+    const res = await window.APP_UPDATER.checkForUpdate();
+    if (res.error) say(t("updError", lang));
+    else if (res.updateAvailable) {
+      const msg = t("updAvailable", lang, { version: res.version });
+      say(msg);
+      const root = document.getElementById("app-root");
+      if (root) root.prepend(btn(`⬇ APK v${res.version}`, () => window.open(res.downloadUrl, "_blank"), "ok"));
+    } else {
+      say(t("updUpToDate", lang, { version: window.APP_UPDATER.CURRENT_APP_VERSION }));
+    }
   });
 
   if ("serviceWorker" in navigator) {
