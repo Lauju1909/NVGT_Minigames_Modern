@@ -1,0 +1,8 @@
+{
+  "appId": "de.lauri.nvgtminigamesmodern",
+  "appName": "NVGT Minigames Modern",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
