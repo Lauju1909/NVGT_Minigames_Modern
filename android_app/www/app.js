@@ -1,6 +1,6 @@
 /* NVGT Minigames Modern - Android TalkBack-Optimized App */
 (function () {
-  const { t } = window.NVGT_I18N;
+  const { t, resolveLang } = window.NVGT_I18N;
   const { BlackjackGame, NumberSortGame, GuessNumberGame, AudioSimonGame, MathBlitzGame } = window.NVGT_GAMES;
   const SAVE_KEY = "nvgt_minigames_modern_v1";
 
@@ -16,9 +16,13 @@
   function loadStats() {
     try {
       const r = localStorage.getItem(SAVE_KEY);
-      if (r) return Object.assign({ lang: "de", bjM: 2000, bjW: 0, bjL: 0, nsBest: 0, gnW: 0, siBest: 0, mbBest: 0 }, JSON.parse(r));
+      if (r) {
+        const parsed = Object.assign({ langPref: "auto", bjM: 2000, bjW: 0, bjL: 0, nsBest: 0, gnW: 0, siBest: 0, mbBest: 0 }, JSON.parse(r));
+        parsed.lang = resolveLang(parsed.langPref === "auto" ? null : parsed.lang);
+        return parsed;
+      }
     } catch (_) {}
-    return { lang: "de", bjM: 2000, bjW: 0, bjL: 0, nsBest: 0, gnW: 0, siBest: 0, mbBest: 0 };
+    return { langPref: "auto", lang: resolveLang("auto"), bjM: 2000, bjW: 0, bjL: 0, nsBest: 0, gnW: 0, siBest: 0, mbBest: 0 };
   }
   function saveStats() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(stats)); } catch (_) {} }
 
@@ -253,9 +257,16 @@
 
   document.getElementById("btn-lang").addEventListener("click", () => {
     stats.lang = stats.lang === "de" ? "en" : "de";
+    stats.langPref = stats.lang;
     saveStats();
     render();
     say(t("langSwitched", stats.lang));
+  });
+  window.addEventListener("languagechange", () => {
+    if (stats.langPref === "auto") {
+      stats.lang = resolveLang("auto");
+      render();
+    }
   });
   document.getElementById("btn-update").addEventListener("click", async () => {
     const lang = stats.lang;

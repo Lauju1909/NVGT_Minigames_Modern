@@ -19,7 +19,7 @@ class StatsStore:
 
     def _default(self) -> Dict[str, object]:
         return {
-            "language": "de",
+            "language": "auto",
             "bj_money": 2000,
             "bj_wins": 0,
             "bj_losses": 0,

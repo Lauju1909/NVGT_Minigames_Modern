@@ -18,6 +18,7 @@ from core.games import (
     StatsStore,
 )
 from core.i18n import t
+from core.lang_detect import resolve_language
 from core.tts import DesktopTTS
 from core.updater import check_for_updates, download_and_apply_update
 
@@ -30,7 +31,8 @@ class NVGTMinigamesApp:
     def __init__(self, headless: bool = False) -> None:
         self.headless = headless
         self.store = StatsStore()
-        self.lang = str(self.store.data.get("language", "de"))
+        self.lang_pref = str(self.store.data.get("language", "auto"))
+        self.lang = resolve_language(self.lang_pref)
         self.tts = DesktopTTS(lang=self.lang, silent=headless)
         self.audio = MinigamesAudio(enabled=not headless)
 
